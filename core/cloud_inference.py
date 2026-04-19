@@ -38,6 +38,8 @@ class CloudInferenceClient:
         temperature: float = 0.7,
         max_tokens:  int   = 8192,
         stream:      bool  = False,
+        **kwargs
+    ) -> dict[str, Any]:
         if self.config.provider == ModelProvider.ANTHROPIC:
             return await self._anthropic_chat(
                 messages, tools, temperature, max_tokens, stream, **kwargs

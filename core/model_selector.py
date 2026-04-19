@@ -108,8 +108,16 @@ class ModelSelector:
         messages: list[dict],
         tools: Optional[list[dict]] = None,
         stream: bool = False,
-        api_key_override: str = None
+        api_key_override: str = None,
+        **kwargs
     ) -> dict[str, Any]:
+        """
+        Send a chat request through whichever backend is currently active.
+
+        Parameters
+        ----------
+        messages    : OpenAI-style message list
+        tools       : OpenAI-style tool/function definitions (optional)
         temperature : sampling temperature
         max_tokens  : cap on generated tokens; defaults to model max
         stream      : if True, returns an async generator instead of a dict
