@@ -1,0 +1,18 @@
+# ─── Core inference & async ─────────────────────────────────────────────────
+httpx>=0.27.0                 # async HTTP client used by LocalInferenceClient
+openai>=1.30.0                # OpenAI SDK (also used for Gemini compat shim)
+anthropic>=0.28.0             # Anthropic SDK for Claude models
+python-dotenv>=1.0.0          # .env file loading
+
+# ─── E2B Code Execution Sandbox ─────────────────────────────────────────────
+e2b-code-interpreter>=0.0.10  # E2B cloud sandbox for code execution
+                               # Sign up & get your key: https://e2b.dev
+
+# ─── Optional: voice assistant pipeline ─────────────────────────────────────
+# Uncomment if you're integrating with the voice pipeline from the previous session:
+pyaudio>=0.2.14
+websockets>=12.0
+aiohttp>=3.9.0
+pyttsx3>=2.90
+fastapi>=0.110.0
+uvicorn>=0.29.0
