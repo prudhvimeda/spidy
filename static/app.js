@@ -27,6 +27,14 @@ class SpidyUI {
         this.chipSTT = document.getElementById('stt-latency');
         this.chipTTS = document.getElementById('tts-latency');
 
+        // Settings / BYOK
+        this.settingsModal = document.getElementById('settings-modal');
+        this.settingsOpen  = document.getElementById('settings-open-btn');
+        this.settingsClose = document.getElementById('settings-close-btn');
+        this.saveKeysBtn   = document.getElementById('save-keys-btn');
+        this.keyGroq       = document.getElementById('key-groq');
+        this.keyEleven     = document.getElementById('key-eleven');
+
         // Diagnostic panel values
         this.diagLLM = document.getElementById('diag-llm');
         this.diagTTS = document.getElementById('diag-tts');
@@ -203,6 +211,33 @@ class SpidyUI {
         document.getElementById('vision-btn').addEventListener('click', e => {
             this.addLog('Vision mode coming soon.', 'system');
         });
+
+        // ── Settings / BYOK Modal ──
+        this.keyGroq.value = localStorage.getItem('spidy_groq_key') || '';
+        this.keyEleven.value = localStorage.getItem('spidy_eleven_key') || '';
+
+        this.settingsOpen.addEventListener('click', () => {
+            this.settingsModal.classList.remove('hidden');
+        });
+        this.settingsClose.addEventListener('click', () => {
+            this.settingsModal.classList.add('hidden');
+        });
+        this.saveKeysBtn.addEventListener('click', () => {
+            localStorage.setItem('spidy_groq_key', this.keyGroq.value.trim());
+            localStorage.setItem('spidy_eleven_key', this.keyEleven.value.trim());
+            this.settingsModal.classList.add('hidden');
+            this.addLog('Neural keys bound to local domain.', 'system');
+        });
+    }
+
+    // ── Helper: Attach BYOK Headers ──
+    getCustomHeaders(isJson = true) {
+        const headers = isJson ? { 'Content-Type': 'application/json' } : {};
+        const groq = localStorage.getItem('spidy_groq_key');
+        const eleven = localStorage.getItem('spidy_eleven_key');
+        if (groq) headers['X-Groq-Key'] = groq;
+        if (eleven) headers['X-ElevenLabs-Key'] = eleven;
+        return headers;
     }
 
     // ── Text Chat ─────────────────────────────────────────────
@@ -220,7 +255,7 @@ class SpidyUI {
         try {
             const res  = await fetch('/chat', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: this.getCustomHeaders(),
                 body: JSON.stringify({ message: text }),
             });
 
@@ -252,7 +287,7 @@ class SpidyUI {
         try {
             const res = await fetch('/tts', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: this.getCustomHeaders(),
                 body: JSON.stringify({ message: text }),
             });
             if (!res.ok) throw new Error('TTS failed');
@@ -341,7 +376,11 @@ class SpidyUI {
 
         const t0 = Date.now();
         try {
-            const res  = await fetch('/speech', { method: 'POST', body: form });
+            const res  = await fetch('/speech', { 
+                method: 'POST', 
+                headers: this.getCustomHeaders(false),
+                body: form 
+            });
             const data = await res.json();
             const stt  = Date.now() - t0;
 

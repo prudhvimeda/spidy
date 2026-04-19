@@ -13,7 +13,9 @@
 **Spider-themed AI Voice Assistant with a real-time SPIDER_OS neural interface.**  
 Talk to Spidy using your voice or text. Powered by Groq LPU fast inference, ElevenLabs TTS, persistent memory, and an E2B code sandbox.
 
-[**Live Demo (localhost)**](#-quick-start) · [**Features**](#-features) · [**Setup**](#-setup) · [**API Keys**](#-getting-your-api-keys)
+**🎯 [CLICK HERE FOR LIVE DEMO](https://metal-needles-thank.loca.lt)** *(Bring Your Own Key built-in)*
+
+[**Features**](#-features) · [**Setup**](#-setup) · [**API Keys**](#-getting-your-api-keys)
 
 </div>
 
@@ -27,6 +29,7 @@ Talk to Spidy using your voice or text. Powered by Groq LPU fast inference, Elev
 - ⚡ **Fast Inference** — Groq-hosted Llama 3 70B with LPU acceleration
 - 🛠️ **Code Execution** — E2B sandbox for running Python code in the cloud
 - 🕸️ **SPIDER_OS UI** — iOS 26-inspired liquid glass neural dashboard
+- 🔐 **BYOK (Bring Your Own Key)** — Safe for public demos; visitors input their own keys via the UI Settings.
 - 🔌 **WebSocket Real-time** — Live latency metrics and neural activity feed
 - 🤖 **Multi-model** — Swap between Groq, Gemini, Claude, Ollama (local), and more
 

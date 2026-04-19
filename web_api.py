@@ -8,7 +8,7 @@ import os
 import json
 import logging
 import asyncio
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, UploadFile, File
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, UploadFile, File, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import List, Dict
@@ -69,12 +69,14 @@ class HealthResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 @app.post("/chat")
-async def chat_endpoint(request: ChatRequest):
+async def chat_endpoint(request: ChatRequest, req: Request):
     """Sync endpoint for quick chat tests."""
     start_time = asyncio.get_event_loop().time()
+    
+    groq_key = req.headers.get("X-Groq-Key")
 
     try:
-        response = await agent.run(request.message)
+        response = await agent.run(request.message, api_key_override=groq_key)
         # Ensure response is a plain string to avoid JSON serialization issues
         if not isinstance(response, str):
             response = str(response)
@@ -104,11 +106,13 @@ async def chat_endpoint(request: ChatRequest):
     return {"response": response}
 
 @app.post("/speech")
-async def speech_endpoint(file: UploadFile = File(...)):
+async def speech_endpoint(req: Request, file: UploadFile = File(...)):
     """Accept recorded browser audio and return a text transcription."""
     start_time = asyncio.get_event_loop().time()
     audio_bytes = await file.read()
-    transcript = await stt.transcribe(audio_bytes, mime_type=file.content_type)
+    
+    groq_key = req.headers.get("X-Groq-Key")
+    transcript = await stt.transcribe(audio_bytes, mime_type=file.content_type, api_key_override=groq_key)
     end_time = asyncio.get_event_loop().time()
     
     stt_latency = round((end_time - start_time) * 1000, 1)
@@ -125,10 +129,12 @@ async def speech_endpoint(file: UploadFile = File(...)):
     return {"text": transcript}
     
 @app.post("/tts")
-async def tts_endpoint(request: ChatRequest):
+async def tts_endpoint(request: ChatRequest, req: Request):
     """Convert text to speech and return audio stream."""
     start_time = asyncio.get_event_loop().time()
-    audio_data = await tts.generate_audio(request.message)
+    
+    eleven_key = req.headers.get("X-ElevenLabs-Key")
+    audio_data = await tts.generate_audio(request.message, api_key_override=eleven_key)
     end_time = asyncio.get_event_loop().time()
     
     tts_latency = round((end_time - start_time) * 1000, 1)

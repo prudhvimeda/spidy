@@ -43,13 +43,14 @@ class GroqWhisperSTT:
         self.api_key = api_key or os.getenv("GROQ_API_KEY")
         self.url = "https://api.groq.com/openai/v1/audio/transcriptions"
 
-    async def transcribe(self, audio_data: bytes, mime_type: Optional[str] = None) -> str:
+    async def transcribe(self, audio_data: bytes, mime_type: Optional[str] = None, api_key_override: Optional[str] = None) -> str:
         """
         Send audio to Groq for transcription.
         If the input is already encoded, forwards it directly.
         Otherwise, converts raw PCM to WAV first.
         """
-        if not self.api_key:
+        active_key = api_key_override or self.api_key
+        if not active_key:
             return "ERROR: No Groq API key set."
 
         import io
@@ -81,7 +82,7 @@ class GroqWhisperSTT:
             try:
                 files = {"file": (filename, buffer, content_type)}
                 data = {"model": "whisper-large-v3"}
-                headers = {"Authorization": f"Bearer {self.api_key}"}
+                headers = {"Authorization": f"Bearer {active_key}"}
 
                 response = await client.post(
                     self.url,
@@ -107,19 +108,20 @@ class ElevenLabsTTS:
         self.voice_id = voice_id or os.getenv("ELEVENLABS_VOICE_ID", "pNInz6obpg8nEmeWscHe")
         self.url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voice_id}/stream"
 
-    async def generate_audio(self, text: str) -> bytes:
+    async def generate_audio(self, text: str, api_key_override: Optional[str] = None) -> bytes:
         """
-        Converts text to speech and returns the raw audio bytes.
+        Sends text to ElevenLabs and streams the audio back in MP3 format.
         If no API key is present, falls back to Local TTS and returns empty bytes.
         """
-        if not self.api_key:
+        active_key = api_key_override or self.api_key
+        if not active_key:
             logger.info("No ElevenLabs API key. Returning empty bytes to trigger frontend fallback.")
             return b""
 
         headers = {
             "Accept": "audio/mpeg",
             "Content-Type": "application/json",
-            "xi-api-key": self.api_key
+            "xi-api-key": active_key
         }
         data = {
             "text": text,

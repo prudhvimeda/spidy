@@ -38,8 +38,6 @@ class CloudInferenceClient:
         temperature: float = 0.7,
         max_tokens:  int   = 8192,
         stream:      bool  = False,
-        **kwargs,
-    ) -> dict[str, Any]:
         if self.config.provider == ModelProvider.ANTHROPIC:
             return await self._anthropic_chat(
                 messages, tools, temperature, max_tokens, stream, **kwargs
@@ -71,14 +69,17 @@ class CloudInferenceClient:
         tools:       Optional[list[dict]],
         temperature: float,
         max_tokens:  int,
-        stream:      bool,
         **kwargs,
     ) -> dict[str, Any]:
         """Works for both OpenAI and Gemini (via their openai-compat shim)."""
         from openai import AsyncOpenAI
+        
+        api_key_override = kwargs.pop("api_key_override", None)
 
-        # Re-use the already-built client (cast to AsyncOpenAI)
-        client: AsyncOpenAI = self._client  # type: ignore[assignment]
+        if api_key_override:
+            client = AsyncOpenAI(api_key=api_key_override, base_url=self.config.base_url)
+        else:
+            client: AsyncOpenAI = self._client  # type: ignore[assignment]
 
         create_kwargs: dict[str, Any] = dict(
             model       = self.config.api_model_name,

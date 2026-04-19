@@ -105,21 +105,11 @@ class ModelSelector:
 
     async def chat(
         self,
-        messages:     list[dict],
-        tools:        Optional[list[dict]] = None,
-        temperature:  float = 0.7,
-        max_tokens:   Optional[int] = None,
-        stream:       bool = False,
-        **kwargs,
+        messages: list[dict],
+        tools: Optional[list[dict]] = None,
+        stream: bool = False,
+        api_key_override: str = None
     ) -> dict[str, Any]:
-        """
-        Send a chat request through whichever backend is currently active.
-
-        Parameters
-        ----------
-        messages    : OpenAI-style message list
-                      [{"role": "user", "content": "Hello"}]
-        tools       : OpenAI-style tool/function definitions (optional)
         temperature : sampling temperature
         max_tokens  : cap on generated tokens; defaults to model max
         stream      : if True, returns an async generator instead of a dict

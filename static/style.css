@@ -175,6 +175,14 @@ body {
 .chip-value { font-size: 0.9rem; font-weight: 600; color: var(--cyan); }
 .chip-unit  { font-size: 0.6rem; color: var(--grey-2); }
 
+/* GitHub Link & Settings */
+.github-link, .settings-btn {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--grey-2); margin-left: 8px;
+    transition: all 0.2s ease;
+}
+.github-link:hover, .settings-btn:hover { color: var(--white); transform: scale(1.1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.4)); }
+
 /* ── Main Body ──────────────────────────────────────────────── */
 .main-body {
     flex: 1;
@@ -491,6 +499,60 @@ body {
 /* ── Chat messages (injected into log feed) ─────────────────── */
 .log-entry.msg-user .text { color: var(--cyan); }
 .log-entry.msg-assistant .text { color: #d8d8ff; }
+
+/* ── Modal Overlay ──────────────────────────────────────────── */
+.modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    text-align: left;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+.modal-overlay.hidden {
+    opacity: 0; pointer-events: none;
+}
+.modal-content {
+    width: 100%; max-width: 480px;
+    border-radius: var(--r-md);
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+}
+.modal-header h3 { font-family: 'SF Mono', 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--cyan); }
+.close-btn { color: var(--grey-2); font-size: 1.6rem; transition: color 0.2s; }
+.close-btn:hover { color: var(--white); }
+.modal-desc { font-size: 0.8rem; color: var(--grey-1); margin-bottom: 24px; line-height: 1.5; }
+
+.input-group { margin-bottom: 18px; }
+.input-group label {
+    display: block; font-size: 0.75rem; color: var(--grey-1);
+    margin-bottom: 6px; font-weight: 500;
+}
+.comp-muted { color: var(--grey-2); font-weight: 400; font-size: 0.65rem; }
+.input-group input {
+    width: 100%;
+    background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white); padding: 12px 14px;
+    border-radius: var(--r-sm); font-size: 0.85rem; outline: none;
+    transition: border-color 0.2s;
+    font-family: monospace;
+}
+.input-group input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(50,212,212,0.2); }
+
+.save-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--cyan), #20a0a0);
+    color: #000; padding: 12px; border-radius: var(--r-sm);
+    font-weight: 700; font-family: 'SF Mono', 'JetBrains Mono', monospace;
+    margin-top: 10px; transition: transform 0.2s; box-shadow: 0 0 15px rgba(50,212,212,0.3);
+}
+.save-btn:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(50,212,212,0.4); }
 
 /* ── Scrollbar ──────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 3px; }
