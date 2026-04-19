@@ -15,6 +15,8 @@ Talk to Spidy using your voice or text. Powered by Groq LPU fast inference, Elev
 
 **🎯 [CLICK HERE FOR LIVE DEMO](https://metal-needles-thank.loca.lt)** *(Bring Your Own Key built-in)*
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fprudhvimeda%2Fspidy)
+
 [**Features**](#-features) · [**Setup**](#-setup) · [**API Keys**](#-getting-your-api-keys)
 
 </div>
@@ -69,6 +71,19 @@ python run_sipdy.py
 ```
 
 The browser will open automatically at **http://localhost:8000** 🚀
+
+---
+
+## ☁️ Deploying to Vercel
+
+Spidy is configured to seamlessly deploy to **Vercel Serverless Functions**.
+
+1. Fork this repository or click the **Deploy with Vercel** button above.
+2. In your Vercel Dashboard, ensure the **Framework Preset** is set to `Other`.
+3. Add your Environment Variables (`GROQ_API_KEY`, etc.).
+4. Click Deploy!
+
+> **Note on Vercel:** Vercel does not support WebSockets on serverless functions. The real-time log feed UI will automatically fail gracefully and keep the app functional using HTTP fallback. Vercel's free tier has a 10s execution timeout; if you hit timeout errors during voice generation, consider hosting on a service like [Render](https://render.com).
 
 ---
 

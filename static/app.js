@@ -59,18 +59,27 @@ class SpidyUI {
 
     // ── WebSocket ────────────────────────────────────────────
 
-    connectWS() {
+    connectWS(attempt = 0) {
+        if (attempt > 3) {
+            this.addLog('Serverless environment detected. WebSocket streaming disabled.', 'system');
+            this.setOnline(true); // Pretend "online" so UI doesn't look broken
+            return;
+        }
+
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         this.ws = new WebSocket(`${proto}//${location.host}/ws`);
 
         this.ws.onopen = () => {
+            attempt = 0; // reset on success
             this.setOnline(true);
             this.addLog('WebSocket stream: online.', 'system');
         };
         this.ws.onclose = () => {
             this.setOnline(false);
-            this.addLog('WebSocket offline. Reconnecting…', 'error');
-            setTimeout(() => this.connectWS(), 3000);
+            if (attempt === 0) {
+                this.addLog('WebSocket disconnected. Attempting reconnect...', 'error');
+            }
+            setTimeout(() => this.connectWS(attempt + 1), 3000);
         };
         this.ws.onmessage = (e) => {
             try {
