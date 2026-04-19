@@ -1,0 +1,8 @@
+{
+  "name": "spidy-voice-assistant",
+  "version": "1.0.0",
+  "description": "AI Voice Assistant",
+  "scripts": {
+    "build": "echo 'Vercel Python Project: No Node.js build required.'"
+  }
+}
