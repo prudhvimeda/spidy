@@ -1,0 +1,171 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="240" y1="40" x2="1180" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14070E"/>
+      <stop offset="0.45" stop-color="#060A18"/>
+      <stop offset="1" stop-color="#091221"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#10182A" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#09101F" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="258" y1="137" x2="1181" y2="137" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF556E"/>
+      <stop offset="0.42" stop-color="#FF294B"/>
+      <stop offset="1" stop-color="#59E7FF"/>
+    </linearGradient>
+    <filter id="blurGlow" x="-200" y="-200" width="1840" height="1300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="80"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <g filter="url(#blurGlow)" opacity="0.55">
+    <circle cx="310" cy="78" r="170" fill="#FF294B"/>
+    <circle cx="1180" cy="180" r="150" fill="#42DFFF"/>
+    <circle cx="1070" cy="760" r="220" fill="#623CFF"/>
+  </g>
+
+  <g opacity="0.08" stroke="#F5F7FF">
+    <path d="M0 80H1440"/>
+    <path d="M0 160H1440"/>
+    <path d="M0 240H1440"/>
+    <path d="M0 320H1440"/>
+    <path d="M0 400H1440"/>
+    <path d="M0 480H1440"/>
+    <path d="M0 560H1440"/>
+    <path d="M0 640H1440"/>
+    <path d="M0 720H1440"/>
+    <path d="M0 800H1440"/>
+    <path d="M120 0V900"/>
+    <path d="M240 0V900"/>
+    <path d="M360 0V900"/>
+    <path d="M480 0V900"/>
+    <path d="M600 0V900"/>
+    <path d="M720 0V900"/>
+    <path d="M840 0V900"/>
+    <path d="M960 0V900"/>
+    <path d="M1080 0V900"/>
+    <path d="M1200 0V900"/>
+    <path d="M1320 0V900"/>
+  </g>
+
+  <rect x="36" y="32" width="1368" height="836" rx="34" fill="#050816" fill-opacity="0.35" stroke="#BAC7E8" stroke-opacity="0.12"/>
+
+  <rect x="58" y="48" width="1324" height="88" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <rect x="86" y="68" width="58" height="50" rx="18" fill="#120B13" stroke="#FF5A73" stroke-opacity="0.28"/>
+  <circle cx="115" cy="93" r="19" stroke="#FF2C4C" stroke-width="3"/>
+  <path d="M115 75L122 84L135 93L123 96L129 121L118 105L115 129L112 105L101 121L107 96L95 93L108 84L115 75Z" fill="#FF294B"/>
+  <text x="165" y="86" fill="#FFB4BF" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4">VOICE AGENT</text>
+  <text x="165" y="114" fill="url(#accent)" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Spidy</text>
+  <rect x="300" y="78" width="152" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="323" y="98" fill="#DFE7FF" font-family="Arial, Helvetica, sans-serif" font-size="12">OpenClaw-style loop</text>
+
+  <g transform="translate(806 70)">
+    <rect x="0" y="0" width="72" height="32" rx="16" fill="#0E1A20" stroke="#4EE6FF" stroke-opacity="0.24"/>
+    <circle cx="16" cy="16" r="5" fill="#4EE6FF"/>
+    <text x="29" y="20" fill="#DDF7FF" font-family="Arial, Helvetica, sans-serif" font-size="12">Mic</text>
+    <rect x="82" y="0" width="86" height="32" rx="16" fill="#13191F" stroke="#6BE8C3" stroke-opacity="0.24"/>
+    <circle cx="98" cy="16" r="5" fill="#6BE8C3"/>
+    <text x="111" y="20" fill="#E4FFF4" font-family="Arial, Helvetica, sans-serif" font-size="12">Stream</text>
+    <rect x="178" y="0" width="92" height="32" rx="16" fill="#13191F" stroke="#6BE8C3" stroke-opacity="0.24"/>
+    <circle cx="194" cy="16" r="5" fill="#6BE8C3"/>
+    <text x="207" y="20" fill="#E4FFF4" font-family="Arial, Helvetica, sans-serif" font-size="12">Backend</text>
+    <rect x="280" y="0" width="78" height="32" rx="16" fill="#241916" stroke="#FFB266" stroke-opacity="0.24"/>
+    <circle cx="296" cy="16" r="5" fill="#FFB266"/>
+    <text x="309" y="20" fill="#FFF0D7" font-family="Arial, Helvetica, sans-serif" font-size="12">Model</text>
+    <rect x="368" y="0" width="68" height="32" rx="16" fill="#0E1A20" stroke="#4EE6FF" stroke-opacity="0.24"/>
+    <circle cx="384" cy="16" r="5" fill="#4EE6FF"/>
+    <text x="397" y="20" fill="#DDF7FF" font-family="Arial, Helvetica, sans-serif" font-size="12">TTS</text>
+  </g>
+
+  <rect x="58" y="156" width="248" height="676" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <text x="86" y="196" fill="#FFB4BF" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4">SESSIONS</text>
+  <text x="86" y="226" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Spidy history</text>
+  <rect x="236" y="184" width="42" height="42" rx="14" fill="#FF294B" fill-opacity="0.14" stroke="#FF677F" stroke-opacity="0.28"/>
+  <path d="M257 195V215M247 205H267" stroke="#FFDCE2" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect x="82" y="260" width="200" height="82" rx="22" fill="#FF294B" fill-opacity="0.14" stroke="#FF677F" stroke-opacity="0.32"/>
+  <text x="102" y="292" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Latest web research</text>
+  <text x="102" y="317" fill="#D3D9E9" font-family="Arial, Helvetica, sans-serif" font-size="13">8 messages • 16:52</text>
+
+  <rect x="82" y="356" width="200" height="82" rx="22" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="102" y="388" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Memory preferences</text>
+  <text x="102" y="413" fill="#C3CAE1" font-family="Arial, Helvetica, sans-serif" font-size="13">5 messages • 14:03</text>
+
+  <rect x="82" y="452" width="200" height="82" rx="22" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="102" y="484" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Trip planning</text>
+  <text x="102" y="509" fill="#C3CAE1" font-family="Arial, Helvetica, sans-serif" font-size="13">11 messages • 09:18</text>
+
+  <rect x="82" y="748" width="200" height="58" rx="20" fill="#FF294B" fill-opacity="0.14" stroke="#FF677F" stroke-opacity="0.28"/>
+  <text x="124" y="785" fill="#FFE9ED" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Clear conversation</text>
+
+  <rect x="326" y="156" width="734" height="418" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <text x="358" y="196" fill="#FFB4BF" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4">CONVERSATION</text>
+  <text x="358" y="226" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Live chat stream</text>
+
+  <rect x="356" y="256" width="674" height="110" rx="24" fill="#FF294B" fill-opacity="0.12" stroke="#FF6D84" stroke-opacity="0.3"/>
+  <text x="384" y="288" fill="#FFCED6" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="3">USER</text>
+  <text x="944" y="288" fill="#D0D7EA" font-family="Arial, Helvetica, sans-serif" font-size="12">16:54</text>
+  <text x="384" y="327" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Find the latest AI browser agents and summarize the top picks.</text>
+
+  <rect x="356" y="384" width="674" height="158" rx="24" fill="#693DFF" fill-opacity="0.12" stroke="#8D72FF" stroke-opacity="0.24"/>
+  <text x="384" y="416" fill="#D9D1FF" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="3">ASSISTANT</text>
+  <text x="944" y="416" fill="#D0D7EA" font-family="Arial, Helvetica, sans-serif" font-size="12">16:54</text>
+  <text x="384" y="454" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Spidy is searching, comparing, and summarizing.</text>
+  <text x="384" y="490" fill="#D9E4FF" font-family="Arial, Helvetica, sans-serif" font-size="18">I found three strong options for browser-native agents.</text>
+  <text x="384" y="518" fill="#D9E4FF" font-family="Arial, Helvetica, sans-serif" font-size="18">Function feels the most productized, OpenClaw is the most agentic,</text>
+  <text x="384" y="546" fill="#D9E4FF" font-family="Arial, Helvetica, sans-serif" font-size="18">and internal tool safety is the key differentiator to watch.</text>
+
+  <rect x="326" y="592" width="734" height="96" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <rect x="354" y="614" width="186" height="52" rx="20" fill="#27D6F7" fill-opacity="0.92"/>
+  <text x="406" y="646" fill="#05111C" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Push to talk</text>
+  <rect x="554" y="614" width="172" height="52" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="592" y="646" fill="#EFF4FF" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Finalize transcript</text>
+  <rect x="740" y="614" width="138" height="52" rx="20" fill="#FFB457" fill-opacity="0.14" stroke="#FFCB8E" stroke-opacity="0.24"/>
+  <text x="781" y="646" fill="#FFF2DE" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Interrupt</text>
+  <rect x="892" y="614" width="138" height="52" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="914" y="646" fill="#C8D0E6" font-family="Arial, Helvetica, sans-serif" font-size="14">Hold Space to talk</text>
+
+  <rect x="326" y="706" width="734" height="126" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <rect x="356" y="736" width="54" height="54" rx="18" fill="#FF294B" fill-opacity="0.14" stroke="#FF677F" stroke-opacity="0.28"/>
+  <circle cx="383" cy="763" r="10" fill="#FFD7DF"/>
+  <text x="428" y="754" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Listening...</text>
+  <text x="428" y="779" fill="#C0CBE4" font-family="Arial, Helvetica, sans-serif" font-size="13">Live transcript rail</text>
+  <text x="356" y="818" fill="#93A1C0" font-family="Arial, Helvetica, sans-serif" font-size="14">Final:</text>
+  <text x="405" y="818" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14">Find the latest AI browser agents and summarize the top picks.</text>
+  <text x="356" y="842" fill="#93A1C0" font-family="Arial, Helvetica, sans-serif" font-size="14">Interim:</text>
+  <text x="417" y="842" fill="#FFB8C3" font-family="Arial, Helvetica, sans-serif" font-size="14">looking for product quality, agent loop, and voice latency...</text>
+
+  <rect x="1080" y="156" width="302" height="676" rx="28" fill="url(#panel)" stroke="#D4DEF7" stroke-opacity="0.12"/>
+  <text x="1112" y="196" fill="#FFB4BF" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4">METRICS</text>
+  <text x="1112" y="226" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Observability</text>
+
+  <rect x="1112" y="254" width="112" height="98" rx="20" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="1238" y="254" width="112" height="98" rx="20" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="1112" y="366" width="112" height="98" rx="20" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="1238" y="366" width="112" height="98" rx="20" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="1130" y="281" fill="#8F9ABA" font-family="Arial, Helvetica, sans-serif" font-size="12">STT latency</text>
+  <text x="1140" y="322" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">312 ms</text>
+  <text x="1252" y="281" fill="#8F9ABA" font-family="Arial, Helvetica, sans-serif" font-size="12">First token</text>
+  <text x="1260" y="322" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">481 ms</text>
+  <text x="1128" y="393" fill="#8F9ABA" font-family="Arial, Helvetica, sans-serif" font-size="12">Full response</text>
+  <text x="1136" y="434" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">1.9 s</text>
+  <text x="1257" y="393" fill="#8F9ABA" font-family="Arial, Helvetica, sans-serif" font-size="12">TTS latency</text>
+  <text x="1262" y="434" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">164 ms</text>
+
+  <rect x="1112" y="492" width="238" height="164" rx="22" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="1138" y="526" fill="#EAF0FF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Tool execution</text>
+  <rect x="1134" y="546" width="194" height="88" rx="18" fill="#0A1020" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="1154" y="573" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">web_search</text>
+  <text x="1262" y="573" fill="#97A4C5" font-family="Arial, Helvetica, sans-serif" font-size="12">423 ms</text>
+  <text x="1154" y="598" fill="#AEB9D4" font-family="Arial, Helvetica, sans-serif" font-size="12">16:54</text>
+  <text x="1154" y="623" fill="#D8E3FF" font-family="Arial, Helvetica, sans-serif" font-size="13">Synthetic result adapter ready to swap with</text>
+  <text x="1154" y="642" fill="#D8E3FF" font-family="Arial, Helvetica, sans-serif" font-size="13">a real web research provider.</text>
+
+  <rect x="1112" y="676" width="238" height="130" rx="22" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="1138" y="710" fill="#EAF0FF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Developer logs</text>
+  <text x="1138" y="740" fill="#A9B5D3" font-family="Courier New, monospace" font-size="13">[16:54:19] Tool start: web_search</text>
+  <text x="1138" y="764" fill="#A9B5D3" font-family="Courier New, monospace" font-size="13">[16:54:20] Tool end: web_search</text>
+  <text x="1138" y="788" fill="#A9B5D3" font-family="Courier New, monospace" font-size="13">[16:54:20] Assistant response completed</text>
+</svg>
